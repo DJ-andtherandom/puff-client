@@ -23,8 +23,7 @@ jobs:
           gradle-version: 8.10
 
       - name: Build jar and stage libraries
-        run: gradle stageInput
-
+        run: gradle wrapper --gradle-version 8.10 && .\gradlew.bat stageInput
       - name: Create PuffLauncher.exe installer
         shell: pwsh
         run: jpackage --type exe --name PuffLauncher --app-version 1.0.0 --input build/jpackage-input --main-jar puff-launcher-1.0.0.jar --main-class com.example.puff.launcher.PuffLauncher --dest dist --win-shortcut --win-menu --win-dir-chooser
