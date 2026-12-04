@@ -18,12 +18,10 @@ jobs:
       - name: Install WiX
         run: choco install wixtoolset -y --no-progress
 
-      - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: 8.10
-
       - name: Build jar and stage libraries
-        run: gradle wrapper --gradle-version 8.10 && .\gradlew.bat stageInput
+        shell: pwsh
+        run: Invoke-WebRequest https://services.gradle.org/distributions/gradle-8.10-bin.zip -OutFile g.zip; Expand-Archive g.zip -DestinationPath C:\gr -Force; & C:\gr\gradle-8.10\bin\gradle.bat stageInput
+
       - name: Create PuffLauncher.exe installer
         shell: pwsh
         run: jpackage --type exe --name PuffLauncher --app-version 1.0.0 --input build/jpackage-input --main-jar puff-launcher-1.0.0.jar --main-class com.example.puff.launcher.PuffLauncher --dest dist --win-shortcut --win-menu --win-dir-chooser
